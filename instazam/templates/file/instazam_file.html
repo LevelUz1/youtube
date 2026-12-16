@@ -1,0 +1,43 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    File
+{% endblock %}
+
+{% block content %}
+
+    <h1>Barcha fayllar ro'yxati</h1>
+
+    <form method="GET">
+        <input name="search" value="{{ search }}" placeholder="Fayl qidiring">
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+    <a href="{% url 'create_file' %}">
+        <button type="button">+ File qo'shish</button>
+    </a>
+
+    <hr>
+
+    {% for i in files %}
+
+        <h3>{{ i.title }}</h3>
+
+        {% if i.file %}
+            <a href="{{ i.file.url }}" download>
+                Faylni yuklab olish
+            </a>
+        {% else %}
+            <p>Fayl yuklanmagan!</p>
+        {% endif %}
+
+        <hr>
+
+    {% empty %}
+        <h2>Fayl mavjud emas</h2>
+    {% endfor %}
+
+{% endblock %}

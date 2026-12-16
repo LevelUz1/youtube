@@ -1,0 +1,26 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Music qo'shish{% endblock %}
+
+{% block content %}
+
+<h1>Music qo'shish</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <p>Qo'shiq nomi:</p>
+    <input type="text" name="title" required>
+
+    <p>Qo'shiq fayli:</p>
+    <input type="file" name="music" accept="audio/*" required>
+
+    <br><br>
+    <button type="submit">Music qo'shish</button>
+</form>
+
+<br>
+<a href="{% url 'music' %}">Ortga qaytish</a>
+
+{% endblock %}

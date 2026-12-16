@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    Photo
+{% endblock %}
+
+{% block content %}
+
+    <h1>Barcha rasmlar ro'yxati</h1>
+
+    <form method="GET">
+        <input name="search" value="{{ search }}" placeholder="Rasm qidiring">
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+    <a href="{% url 'create_photo' %}">
+        <button type="button">+ Photo qo'shish</button>
+    </a>
+
+    <hr>
+
+    {% for i in photos %}
+
+        <h3>{{ i.title }}</h3>
+
+        {% if i.photo %}
+            <img src="{{ i.photo.url }}" width="250">
+        {% else %}
+            <p>Rasm yuklanmagan!</p>
+        {% endif %}
+
+        <br><br>
+        <hr>
+
+    {% empty %}
+        <h2>Rasmlar mavjud emas</h2>
+    {% endfor %}
+
+{% endblock %}

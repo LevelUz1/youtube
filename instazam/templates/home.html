@@ -1,10 +1,30 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-    <meta charset="UTF-8">
-    <title>Instagram</title>
-</head>
-<body>
-    <h2>Instazam!</h2>
-</body>
-</html>
+
+{% extends 'base.html' %}
+
+{% block title %}
+    Instazam
+{% endblock %}
+
+{% block content %}
+
+    <h1>Instazamga xush kelibsiz!</h1>
+
+    <p>Kerakli bo'limni tanlang:</p>
+
+    <h2>Video</h2>
+    <p>Barcha videolarni ko'rish va yangi video qo'shish.</p>
+    <a href="{% url 'videos' %}">Video bo'limiga o'tish</a>
+
+    <h2>Music</h2>
+    <p>Barcha qo'shiqlarni ko'rish va yangi qo'shiq qo'shish.</p>
+    <a href="{% url 'music' %}">Music bo'limiga o'tish</a>
+
+        <h2>Photo</h2>
+    <p>Barcha rasmlarni ko'rish va yangi rasm qo'shish.</p>
+    <a href="{% url 'photos' %}">Photo bo'limiga o'tish</a>
+
+    <h2>File</h2>
+    <p>Barcha fayllarni ko'rish va yangi fayl qo'shish.</p>
+    <a href="{% url 'files' %}">File bo'limiga o'tish</a>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    Music
+{% endblock %}
+
+{% block content %}
+
+    <h1>Barcha qo'shiqlar ro'yxati</h1>
+
+    <form method="GET">
+        <input name="search" value="{{ search }}" placeholder="Qo'shiq qidiring">
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+    <a href="{% url 'create_music' %}">
+        <button type="button">+ Music qo'shish</button>
+    </a>
+
+    <hr>
+
+    {% for i in music %}
+
+        <h3>{{ i.title }}</h3>
+
+        {% if i.music %}
+            <audio controls>
+                <source src="{{ i.music.url }}">
+                Brauzeringiz audio formatini qo'llab-quvvatlamaydi.
+            </audio>
+        {% else %}
+            <p>Qo'shiq yuklanmagan!</p>
+        {% endif %}
+
+        <hr>
+
+    {% empty %}
+        <h2>Qo'shiqlar mavjud emas</h2>
+    {% endfor %}
+
+{% endblock %}

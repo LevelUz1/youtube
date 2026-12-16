@@ -1,0 +1,45 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    Video
+{% endblock %}
+
+{% block content %}
+
+    <h1>Barcha videolar ro'yxati</h1>
+
+    <form method="GET">
+        <input name="search" value="{{ search }}" placeholder="Video qidiring">
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+    <a href="{% url 'create_video' %}">
+        <button type="button">+ Video qo'shish</button>
+    </a>
+
+    <hr>
+
+    {% for i in videos %}
+
+        <h3>{{ i.title }}</h3>
+
+        {% if i.video %}
+            <video width="400" controls>
+                <source src="{{ i.video.url }}" type="video/mp4">
+                Brauzeringiz videoni qo'llab-quvvatlamaydi.
+            </video>
+        {% else %}
+            <p>Video yuklanmagan!</p>
+        {% endif %}
+
+        <br><br>
+        <hr>
+
+    {% empty %}
+        <h2>Videolar mavjud emas</h2>
+    {% endfor %}
+
+{% endblock %}

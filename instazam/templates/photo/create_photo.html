@@ -1,0 +1,26 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Rasm qo'shish{% endblock %}
+
+{% block content %}
+
+<h1>Rasm qo'shish</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <p>Rasm nomi:</p>
+    <input type="text" name="title" required>
+
+    <p>Rasm fayli:</p>
+    <input type="file" name="photo" accept="image/*" required>
+
+    <br><br>
+    <button type="submit">Rasm qo'shish</button>
+</form>
+
+<br>
+<a href="{% url 'photos' %}">Ortga qaytish</a>
+
+{% endblock %}
